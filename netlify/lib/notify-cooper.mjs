@@ -31,13 +31,12 @@ function emailText(order, approvalUrl) {
     '',
     `Notes: ${order.notes || 'No additional notes.'}`,
     '',
-    'No date has been reserved and no payment has been taken.',
     'Reply to this email to contact the customer.',
     '',
     'Review and approve this order:',
     approvalUrl,
     '',
-    'Opening the link does not approve the order. Confirm the quote on the review page.'
+    'Confirm the quote on the review page.'
   ].join('\n');
 }
 

@@ -480,9 +480,9 @@ inquiryForm.addEventListener('submit',e=>{
   ['Type',order.category],
   ['Size',bundtSizeLabel(order.size),true],
   ['Cakes',String(order.quantity),true],
-  ['Cake subtotal (before tax)',demoMoney(order.quantity*cakeUnitPriceCents(selectedPackageRecord().category,order.size,order.packageId)/100)],
+  ['Cake subtotal (before tax)',demoMoney(order.quantity*cakeUnitPriceCents(selectedPackageRecord().category,order.size,order.packageId)/100),true],
   ['Flavors',describeFlavorGroups(order.groups),true],
-  ['Location',data.get('location')],
+  ['Location',data.get('location'),true],
   ['Notes',data.get('notes')||'No additional notes.']
  ];
  for(const [label,value,emphasize] of rows){

@@ -35,7 +35,7 @@
   }
 
   function showOrder(order) {
-    document.getElementById('order-heading').textContent = `Catering order #${order.orderNumber}`;
+    document.getElementById('order-heading').textContent = `Catering order for ${order.customerName}`;
     const details = document.getElementById('customer-event-details');
     for (const [label, value] of [
       ['Status', order.status], ['Customer', order.customerName],

@@ -48,12 +48,10 @@
     if (!orderId || !token) { message.textContent = 'Reopen the private payment link from your order email.'; return; }
     try {
       const order = await call('preview');
-      document.getElementById('payment-heading').textContent = `Catering order #${order.orderNumber}`;
-      if (order.mode === 'test') document.getElementById('payment-heading').textContent += ' — TEST MODE';
       const details = document.getElementById('payment-details');
       for (const [label, value] of [
         ['Payment status', order.paymentStatus], ['Approved cake subtotal', money(order.totalCents)],
-        ['Cake subtotal paid', money(order.paidBaseCents)], ['Total paid including tax', money(order.paidGrossCents)],
+        ['Cake subtotal paid', money(order.paidBaseCents)],
         ['Cake subtotal remaining', money(Math.max(0, order.totalCents - order.paidBaseCents))],
         ['Remaining balance due', `${order.dueDate} (3 days before the event)`]
       ]) {

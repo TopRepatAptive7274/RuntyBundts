@@ -471,7 +471,32 @@ inquiryForm.addEventListener('submit',e=>{
  document.getElementById('form-error').textContent='';
  resetOrderReview();
  const data=new FormData(e.target),details=document.getElementById('result-details');details.replaceChildren();
- for(const [label,value] of [['Date',prettyDate(selected)],['Name',data.get('name')],['Email',data.get('email')],['Phone Number',data.get('phone')],['Package',order.packageName],['Type',order.category],['Size',bundtSizeLabel(order.size)],['Cakes',String(order.quantity)],['Cake subtotal (before tax)',demoMoney(order.quantity*cakeUnitPriceCents(selectedPackageRecord().category,order.size,order.packageId)/100)],['Flavors',describeFlavorGroups(order.groups)],['Location',data.get('location')],['Notes',data.get('notes')||'No additional notes.']]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;details.append(dt,dd);}
+ const rows=[
+  ['Date',prettyDate(selected),true],
+  ['Name',data.get('name')],
+  ['Email',data.get('email')],
+  ['Phone Number',data.get('phone')],
+  ['Package',order.packageName,true],
+  ['Type',order.category],
+  ['Size',bundtSizeLabel(order.size),true],
+  ['Cakes',String(order.quantity),true],
+  ['Cake subtotal (before tax)',demoMoney(order.quantity*cakeUnitPriceCents(selectedPackageRecord().category,order.size,order.packageId)/100)],
+  ['Flavors',describeFlavorGroups(order.groups),true],
+  ['Location',data.get('location')],
+  ['Notes',data.get('notes')||'No additional notes.']
+ ];
+ for(const [label,value,emphasize] of rows){
+  const dt=document.createElement('dt'),dd=document.createElement('dd');
+  dt.textContent=label;
+  if(emphasize){
+   const strong=document.createElement('strong');
+   strong.textContent=value;
+   dd.append(strong);
+  }else{
+   dd.textContent=value;
+  }
+  details.append(dt,dd);
+ }
  document.getElementById('booking-content').hidden=true;const result=document.getElementById('inquiry-result');result.hidden=false;result.focus();
 });
 document.getElementById('edit-inquiry').addEventListener('click',()=>{document.getElementById('inquiry-result').hidden=true;document.getElementById('booking-content').hidden=false;document.getElementById('order-bundt-size').focus();});

@@ -16,15 +16,11 @@ export async function notifyPaymentReady(orderId, { queue = false } = {}) {
     if (claimed?.manual_review) return { status: 'failed' };
     if (!claimed?.payment_notice_attempt_id) return { status: 'pending' };
     const money = cents => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100);
-    const due = new Date(Date.parse(`${order.event_date}T00:00:00Z`) - 3 * 86400000).toISOString().slice(0, 10);
     const text = [
       ...(stripeMode() === 'test' ? ['TEST MODE — this is not a request for a real payment.', ''] : []),
-      `Your Runty Bundts catering order #${order.order_number} is approved.`, '',
+      'Your Runty Bundts catering order is approved.', '',
       `Approved cake subtotal: ${money(order.approved_total_cents)}`,
-      'Sales tax is additional and will be calculated using your billing address.',
-      'Processing costs are included in the cake prices; no separate Stripe fee is added.',
-      `Pay in full, or pay a 50% cake-subtotal deposit of ${money(Math.ceil(order.approved_total_cents / 2))} plus applicable tax.`,
-      `The remaining balance is due ${due}, 3 days before your event.`, '',
+      'Processing costs are included in the cake prices; no separate Stripe fee is added.', '',
       'View payment options:', url, '',
       'This private link lets you view and pay for this order; do not forward it.',
       'No payment is taken until you complete payment on Stripe.'

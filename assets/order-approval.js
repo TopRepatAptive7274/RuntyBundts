@@ -62,7 +62,7 @@
     document.getElementById('link-expiry').textContent =
       `This link expires ${new Date(order.expiresAt).toLocaleString()}. Reopen the email link if you refresh this page.`;
     if(Number.isSafeInteger(order.suggestedQuoteCents))quote.value=(order.suggestedQuoteCents/100).toFixed(2);
-    message.textContent = 'Check the calculated cake subtotal before sales tax. You may edit the final quote, or reject if the cakes cannot be ready.';
+    message.textContent = '';
     review.hidden = false;
   }
 

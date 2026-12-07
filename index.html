@@ -38,11 +38,11 @@ dialog{border:0;border-radius:24px;background:var(--cream);color:var(--ink);padd
 .events{max-width:none;padding:0;margin:0;position:relative}
 .event-arches{position:relative;aspect-ratio:16/9;background:#fef5e6;overflow:hidden;container-type:inline-size}
 .event-arch{position:absolute;top:0;bottom:0;left:var(--arch-left);width:16%;pointer-events:none}
-.event-arch-face{position:absolute;inset:var(--arch-top) 0 0;overflow:hidden;border-radius:50% 50% 0 0 / 8cqw 8cqw 0 0;background:var(--arch-color);pointer-events:auto;transition:top 420ms cubic-bezier(.22,.8,.25,1)}
+.event-arch-face{position:absolute;inset:var(--arch-top) 0 0;overflow:hidden;border-radius:50% 50% 0 0 / 8cqw 8cqw 0 0;background:var(--arch-color);pointer-events:auto;transition:top 525ms cubic-bezier(.22,.8,.25,1)}
 .event-arch-face::before{content:"";position:absolute;top:0;left:var(--art-left);width:625%;aspect-ratio:16/9;transform:translateY(var(--art-top));background:url("assets/event-arches.webp") center / 100% 100% no-repeat;pointer-events:none}
 .event-arch:is(.is-hovered,:focus-visible) .event-arch-face{top:0}
 .event-arch:focus-visible .event-arch-face{outline:3px solid var(--ink);outline-offset:-3px}
-.event-plaque{left:8%;top:49%;width:30%;font-size:clamp(23px,3.6vw,64px);pointer-events:none;transition:opacity 300ms ease}
+.event-plaque{left:8%;top:49%;width:30%;font-size:clamp(23px,3.6vw,64px);pointer-events:none;transition:opacity 375ms ease}
 .events:has(.event-arch:is(.is-hovered,:focus-visible)) .event-plaque{opacity:0}
 @media(prefers-reduced-motion:reduce){.event-arch-face,.event-plaque{transition:none}}
 @media(max-width:650px){.events{padding-bottom:20px}.event-plaque{left:5%;top:43%;width:53%;padding:14px 18px;font-size:20px;line-height:1.2}}

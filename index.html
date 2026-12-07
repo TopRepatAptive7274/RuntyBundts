@@ -81,8 +81,20 @@ dialog{border:0;border-radius:24px;background:var(--cream);color:var(--ink);padd
 .bestsellers-heading>a{font-size:14px;text-underline-offset:6px;line-height:1.7;flex-shrink:0}
 .favorites-grid{max-width:850px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
 .favorite-card{min-width:0}
-.favorite-card>img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.favorite-card>img.favorite-artwork-contained{object-fit:contain;background:#5bd6ff}
+.favorite-panel{background:var(--favorite-color)}
+.favorite-panel>img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.favorite-panel>img.favorite-artwork-contained{object-fit:contain}
+.favorite-details{display:grid;align-content:center;justify-items:start;gap:18px;padding:clamp(14px,3vw,36px);color:var(--ink)}
+.favorite-details p{margin:0;line-height:1.5}
+.favorite-details .button{padding:10px 14px;font-size:14px}
+@media(hover:hover) and (min-width:651px){
+ .favorite-panel{display:grid}
+ .favorite-panel>img,.favorite-details{grid-area:1 / 1;transition:opacity 375ms ease}
+ .favorite-details{opacity:0;pointer-events:none}
+ .favorite-panel:is(:hover,:focus-within)>img{opacity:0}
+ .favorite-panel:is(:hover,:focus-within) .favorite-details{opacity:1;pointer-events:auto}
+}
+@media(prefers-reduced-motion:reduce){.favorite-panel>img,.favorite-details{transition:none}}
 .favorite-caption{padding-top:15px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .favorite-caption h3{font-size:clamp(17px,1.8vw,23px);font-weight:500;letter-spacing:-.03em;line-height:1.3;margin:0}
 @media(max-width:650px){.bestsellers{padding:45px 5% 50px}.bestsellers-heading{align-items:start;gap:16px;flex-direction:column;margin-bottom:24px}.favorites-grid{gap:16px}.favorite-caption{align-items:start;flex-direction:column;gap:3px}.favorite-caption h3{font-size:18px}.favorite-caption .flavor-inquiry{font-size:12px}}
@@ -181,7 +193,29 @@ dialog{border:0;border-radius:24px;background:var(--cream);color:var(--ink);padd
 <h1 aria-label="Runty Bundts!"><svg class="headline-wave" id="headline-wave" viewBox="0 0 1600 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><path id="headline-wave-path" d="M -3200 170.0000 C -3166.6667 163.4550 -3133.3333 156.9126 -3100 150.8658 C -3066.6667 144.8191 -3033.3333 139.2727 -3000 134.6447 C -2966.6667 130.0167 -2933.3333 126.3107 -2900 123.8060 C -2866.6667 121.3014 -2833.3333 120.0000 -2800 120.0000 C -2766.6667 120.0000 -2733.3333 121.3014 -2700 123.8060 C -2666.6667 126.3107 -2633.3333 130.0167 -2600 134.6447 C -2566.6667 139.2727 -2533.3333 144.8191 -2500 150.8658 C -2466.6667 156.9126 -2433.3333 163.4550 -2400 170.0000 C -2366.6667 176.5450 -2333.3333 183.0874 -2300 189.1342 C -2266.6667 195.1809 -2233.3333 200.7273 -2200 205.3553 C -2166.6667 209.9833 -2133.3333 213.6893 -2100 216.1940 C -2066.6667 218.6986 -2033.3333 220.0000 -2000 220.0000 C -1966.6667 220.0000 -1933.3333 218.6986 -1900 216.1940 C -1866.6667 213.6893 -1833.3333 209.9833 -1800 205.3553 C -1766.6667 200.7273 -1733.3333 195.1809 -1700 189.1342 C -1666.6667 183.0874 -1633.3333 176.5450 -1600 170.0000 C -1566.6667 163.4550 -1533.3333 156.9126 -1500 150.8658 C -1466.6667 144.8191 -1433.3333 139.2727 -1400 134.6447 C -1366.6667 130.0167 -1333.3333 126.3107 -1300 123.8060 C -1266.6667 121.3014 -1233.3333 120.0000 -1200 120.0000 C -1166.6667 120.0000 -1133.3333 121.3014 -1100 123.8060 C -1066.6667 126.3107 -1033.3333 130.0167 -1000 134.6447 C -966.6667 139.2727 -933.3333 144.8191 -900 150.8658 C -866.6667 156.9126 -833.3333 163.4550 -800 170.0000 C -766.6667 176.5450 -733.3333 183.0874 -700 189.1342 C -666.6667 195.1809 -633.3333 200.7273 -600 205.3553 C -566.6667 209.9833 -533.3333 213.6893 -500 216.1940 C -466.6667 218.6986 -433.3333 220.0000 -400 220.0000 C -366.6667 220.0000 -333.3333 218.6986 -300 216.1940 C -266.6667 213.6893 -233.3333 209.9833 -200 205.3553 C -166.6667 200.7273 -133.3333 195.1809 -100 189.1342 C -66.6667 183.0874 -33.3333 176.5450 0 170.0000 C 33.3333 163.4550 66.6667 156.9126 100 150.8658 C 133.3333 144.8191 166.6667 139.2727 200 134.6447 C 233.3333 130.0167 266.6667 126.3107 300 123.8060 C 333.3333 121.3014 366.6667 120.0000 400 120.0000 C 433.3333 120.0000 466.6667 121.3014 500 123.8060 C 533.3333 126.3107 566.6667 130.0167 600 134.6447 C 633.3333 139.2727 666.6667 144.8191 700 150.8658 C 733.3333 156.9126 766.6667 163.4550 800 170.0000 C 833.3333 176.5450 866.6667 183.0874 900 189.1342 C 933.3333 195.1809 966.6667 200.7273 1000 205.3553 C 1033.3333 209.9833 1066.6667 213.6893 1100 216.1940 C 1133.3333 218.6986 1166.6667 220.0000 1200 220.0000 C 1233.3333 220.0000 1266.6667 218.6986 1300 216.1940 C 1333.3333 213.6893 1366.6667 209.9833 1400 205.3553 C 1433.3333 200.7273 1466.6667 195.1809 1500 189.1342 C 1533.3333 183.0874 1566.6667 176.5450 1600 170.0000 C 1633.3333 163.4550 1666.6667 156.9126 1700 150.8658 C 1733.3333 144.8191 1766.6667 139.2727 1800 134.6447 C 1833.3333 130.0167 1866.6667 126.3107 1900 123.8060 C 1933.3333 121.3014 1966.6667 120.0000 2000 120.0000 C 2033.3333 120.0000 2066.6667 121.3014 2100 123.8060 C 2133.3333 126.3107 2166.6667 130.0167 2200 134.6447 C 2233.3333 139.2727 2266.6667 144.8191 2300 150.8658 C 2333.3333 156.9126 2366.6667 163.4550 2400 170.0000 C 2433.3333 176.5450 2466.6667 183.0874 2500 189.1342 C 2533.3333 195.1809 2566.6667 200.7273 2600 205.3553 C 2633.3333 209.9833 2666.6667 213.6893 2700 216.1940 C 2733.3333 218.6986 2766.6667 220.0000 2800 220.0000 C 2833.3333 220.0000 2866.6667 218.6986 2900 216.1940 C 2933.3333 213.6893 2966.6667 209.9833 3000 205.3553 C 3033.3333 200.7273 3066.6667 195.1809 3100 189.1342 C 3133.3333 183.0874 3166.6667 176.5450 3200 170.0000 C 3233.3333 163.4550 3266.6667 156.9126 3300 150.8658 C 3333.3333 144.8191 3366.6667 139.2727 3400 134.6447 C 3433.3333 130.0167 3466.6667 126.3107 3500 123.8060 C 3533.3333 121.3014 3566.6667 120.0000 3600 120.0000 C 3633.3333 120.0000 3666.6667 121.3014 3700 123.8060 C 3733.3333 126.3107 3766.6667 130.0167 3800 134.6447 C 3833.3333 139.2727 3866.6667 144.8191 3900 150.8658 C 3933.3333 156.9126 3966.6667 163.4550 4000 170.0000 C 4033.3333 176.5450 4066.6667 183.0874 4100 189.1342 C 4133.3333 195.1809 4166.6667 200.7273 4200 205.3553 C 4233.3333 209.9833 4266.6667 213.6893 4300 216.1940 C 4333.3333 218.6986 4366.6667 220.0000 4400 220.0000 C 4433.3333 220.0000 4466.6667 218.6986 4500 216.1940 C 4533.3333 213.6893 4566.6667 209.9833 4600 205.3553 C 4633.3333 200.7273 4666.6667 195.1809 4700 189.1342 C 4733.3333 183.0874 4766.6667 176.5450 4800 170.0000 C 4833.3333 163.4550 4866.6667 156.9126 4900 150.8658 C 4933.3333 144.8191 4966.6667 139.2727 5000 134.6447 C 5033.3333 130.0167 5066.6667 126.3107 5100 123.8060 C 5133.3333 121.3014 5166.6667 120.0000 5200 120.0000 C 5233.3333 120.0000 5266.6667 121.3014 5300 123.8060 C 5333.3333 126.3107 5366.6667 130.0167 5400 134.6447 C 5433.3333 139.2727 5466.6667 144.8191 5500 150.8658 C 5533.3333 156.9126 5566.6667 163.4550 5600 170.0000 C 5633.3333 176.5450 5666.6667 183.0874 5700 189.1342 C 5733.3333 195.1809 5766.6667 200.7273 5800 205.3553 C 5833.3333 209.9833 5866.6667 213.6893 5900 216.1940 C 5933.3333 218.6986 5966.6667 220.0000 6000 220.0000 C 6033.3333 220.0000 6066.6667 218.6986 6100 216.1940 C 6133.3333 213.6893 6166.6667 209.9833 6200 205.3553 C 6233.3333 200.7273 6266.6667 195.1809 6300 189.1342 C 6333.3333 183.0874 6366.6667 176.5450 6400 170.0000"/></defs><text class="wave-type" xml:space="preserve"><textPath href="#headline-wave-path" startOffset="0">Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! Runty Bundts! <animate id="headline-wave-motion" attributeName="startOffset" from="0" to="0" dur="30s" begin="indefinite" repeatCount="indefinite" calcMode="linear"/></textPath></text><text class="wave-type" id="headline-wave-measure" visibility="hidden" xml:space="preserve">Runty Bundts! </text></svg></h1>
 <div class="hero-actions"><a class="button" href="#special-orders">Order Now!</a></div>
 </section>
-<section class="bestsellers" id="best-sellers" aria-labelledby="bestsellers-title"><div class="bestsellers-heading"><div><p class="eyebrow">A good place to start</p><h2 id="bestsellers-title">Holiday Specials</h2></div><a href="#flavors">Explore all flavors <span aria-hidden="true">↗</span></a></div><div class="favorites-grid"><article class="favorite-card"><img src="assets/holiday-chocolate-peppermint.png" alt="Chocolate Peppermint bundt cake and holiday artwork" width="1254" height="1254" loading="lazy"><div class="favorite-caption"><h3>Chocolate Peppermint</h3></div></article><article class="favorite-card"><img class="favorite-artwork-contained" src="assets/holiday-eggnog.png" alt="Eggnog bundt cake and holiday artwork" width="1080" height="1350" loading="lazy"><div class="favorite-caption"><h3>Eggnog</h3></div></article></div></section>
+<section class="bestsellers" id="best-sellers" aria-labelledby="bestsellers-title"><div class="bestsellers-heading"><div><p class="eyebrow">A good place to start</p><h2 id="bestsellers-title">Holiday Specials</h2></div><a href="#flavors">Explore all flavors <span aria-hidden="true">↗</span></a></div><div class="favorites-grid">
+    <article class="favorite-card">
+      <div class="favorite-panel" style="--favorite-color:#fa7a76">
+        <img src="assets/holiday-chocolate-peppermint.png" alt="Chocolate Peppermint bundt cake and holiday artwork" width="1254" height="1254" loading="lazy">
+        <div class="favorite-details">
+          <p>Chocolate bundt cake, whipped chocolate cream, peppermint drizzle, and crushed candy canes.</p>
+          <a class="button dark" href="#build-your-order">Add to your next event</a>
+        </div>
+      </div>
+      <div class="favorite-caption"><h3>Chocolate Peppermint</h3></div>
+    </article>
+    <article class="favorite-card">
+      <div class="favorite-panel" style="--favorite-color:#5bd6ff">
+        <img class="favorite-artwork-contained" src="assets/holiday-eggnog.png" alt="Eggnog bundt cake and holiday artwork" width="1080" height="1350" loading="lazy">
+        <div class="favorite-details">
+          <p>Eggnog bundt cake, eggnog whipped filling, and a cracker crumble.</p>
+          <a class="button dark" href="#build-your-order">Add to your next event</a>
+        </div>
+      </div>
+      <div class="favorite-caption"><h3>Eggnog</h3></div>
+    </article>
+  </div>
+</section>
 
 <section class="events" aria-labelledby="event-title">
   <div class="event-arches">
@@ -193,7 +227,7 @@ dialog{border:0;border-radius:24px;background:var(--cream);color:var(--ink);padd
   <h2 class="event-plaque" id="event-title">Every Event<br>Deserves a<br>Runty Bundt.</h2>
 </section>
 <p class="little">Little Cakes. Loud Flavor.</p>
-<section class="booking" id="special-orders" aria-labelledby="special-orders-title"><div><h2 class="booking-title" id="special-orders-title">SPECIAL ORDERS &amp; CATERING</h2><p class="muted">Choose your bundt size, then pick a package or a custom amount for your event. Plan at least two weeks ahead.</p><p class="muted">Dates and order details are confirmed after review.</p><button class="button dark" data-open="booking-dialog">Build your order <span aria-hidden="true">&nbsp;↗</span></button></div></section>
+<section class="booking" id="special-orders" aria-labelledby="special-orders-title"><div><h2 class="booking-title" id="special-orders-title">SPECIAL ORDERS &amp; CATERING</h2><p class="muted">Choose your bundt size, then pick a package or a custom amount for your event. Plan at least two weeks ahead.</p><p class="muted">Dates and order details are confirmed after review.</p><button class="button dark" id="build-your-order" data-open="booking-dialog">Build your order <span aria-hidden="true">&nbsp;↗</span></button></div></section>
 <!-- Customer reviews supplied by the owner. -->
 <section class="testimonials" id="customer-quotes" aria-labelledby="testimonials-title">
  <div class="testimonials-inner">

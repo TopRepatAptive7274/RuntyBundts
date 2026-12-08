@@ -123,9 +123,10 @@ dialog{border:0;border-radius:24px;background:var(--cream);color:var(--ink);padd
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .testimonials.is-looping .testimonial{position:relative;border-radius:12px;transition:transform 250ms ease,box-shadow 250ms ease,opacity 250ms ease}
+ .testimonials.is-looping .testimonial,.testimonials.is-looping .testimonial+.testimonial{padding:12px}
  .testimonials.is-looping .testimonial-track:has(.testimonial:hover){animation-play-state:paused}
  .testimonials.is-looping .testimonial-track:has(.testimonial:hover) .testimonial:not(:hover){opacity:.55}
- .testimonials.is-looping .testimonial:hover{z-index:1;background:var(--cream);transform:translateY(-4px) scale(1.035);box-shadow:0 10px 26px #20140d38}
+ .testimonials.is-looping .testimonial:hover{z-index:1;background:var(--cream);transform:translateY(-4px) scale(1.035);box-shadow:0 0 0 2px #fffdf6,0 10px 26px #20140d38}
 }
 @media(prefers-reduced-motion:reduce){.testimonial-copy{display:none}}
 @keyframes review-scroll{to{transform:translateX(-50%)}}

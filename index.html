@@ -114,6 +114,16 @@ dialog{border:0;border-radius:24px;background:var(--cream);color:var(--ink);padd
 .testimonial blockquote p{font-family:"Runty Bookman",Georgia,serif;font-size:clamp(19px,1.7vw,26px);line-height:1.5;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
 .testimonial figcaption{margin-top:25px;font-size:22px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
 @media(max-width:650px){.testimonials{padding:55px 7% 65px}.testimonials h2{margin-bottom:38px}.testimonial-grid{grid-template-columns:1fr;gap:38px}.testimonial+.testimonial{border-top:1px solid #e6e1da;padding-top:32px}.quote-mark{font-size:65px}.testimonial blockquote p{font-size:21px}.testimonial figcaption{margin-top:18px}}
+.testimonial-pause{display:block;margin:0 auto 24px;padding:10px 16px;border:1px solid currentColor;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){
+ .testimonials.is-looping .testimonial-window{overflow:hidden;container-type:inline-size}
+ .testimonials.is-looping .testimonial-track{display:flex;width:max-content;animation:review-scroll 36s linear infinite}
+ .testimonials.is-looping .testimonial-grid{--review-gap:clamp(26px,4vw,50px);flex:none;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max(250px,calc((100cqw - 3 * var(--review-gap)) / 3));gap:var(--review-gap);padding-inline-end:var(--review-gap)}
+ .testimonials.is-looping .testimonial+.testimonial{border:0;padding-top:0}
+ .testimonials.is-paused .testimonial-track{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){.testimonial-pause,.testimonial-copy{display:none}}
+@keyframes review-scroll{to{transform:translateX(-50%)}}
 
 
 .instagram-section{background:var(--cream);padding:0 6% 65px;text-align:center}
@@ -234,22 +244,27 @@ dialog{border:0;border-radius:24px;background:var(--cream);color:var(--ink);padd
  <div class="testimonials-inner">
   <p class="eyebrow">From our customers</p>
   <h2 id="testimonials-title">Sweet words.</h2>
-  <div class="testimonial-grid">
-   <figure class="testimonial">
-    <span class="quote-mark" aria-hidden="true">“</span>
-    <blockquote><p>I just ordered for the first time this week and i have to say these are the most delicious bundts ive ever had. 11/10 you’re such a chef. thank you for your service 🙏</p></blockquote>
-    <figcaption>Giulia</figcaption>
-   </figure>
-   <figure class="testimonial">
-    <span class="quote-mark" aria-hidden="true">“</span>
-    <blockquote><p>My friend bought me one of these cakes and i got to say, amazing work, I love it 👏</p></blockquote>
-    <figcaption>Layla</figcaption>
-   </figure>
-   <figure class="testimonial">
-    <span class="quote-mark" aria-hidden="true">“</span>
-    <blockquote><p>Thank you so much for the brown butter pumpkin Bundt cake! I tried it as soon as I got to my apartment and it’s so good! 10/10!</p></blockquote>
-    <figcaption>Isabella</figcaption>
-   </figure>
+  <button class="testimonial-pause" type="button" aria-controls="testimonial-track" hidden>Pause reviews</button>
+  <div class="testimonial-window">
+   <div class="testimonial-track" id="testimonial-track">
+    <div class="testimonial-grid">
+     <figure class="testimonial">
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <blockquote><p>I just ordered for the first time this week and i have to say these are the most delicious bundts ive ever had. 11/10 you’re such a chef. thank you for your service 🙏</p></blockquote>
+      <figcaption>Giulia</figcaption>
+     </figure>
+     <figure class="testimonial">
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <blockquote><p>My friend bought me one of these cakes and i got to say, amazing work, I love it 👏</p></blockquote>
+      <figcaption>Layla</figcaption>
+     </figure>
+     <figure class="testimonial">
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <blockquote><p>Thank you so much for the brown butter pumpkin Bundt cake! I tried it as soon as I got to my apartment and it’s so good! 10/10!</p></blockquote>
+      <figcaption>Isabella</figcaption>
+     </figure>
+    </div>
+   </div>
   </div>
  </div>
 </section>
@@ -703,6 +718,20 @@ function syncHeadlineWave(){
 if(document.fonts?.ready)document.fonts.ready.then(syncHeadlineWave);else syncHeadlineWave();
 headlineMotionPreference.addEventListener('change',syncHeadlineWave);
 window.addEventListener('hashchange',syncHeadlineWave);
+
+const reviews=document.getElementById('customer-quotes');
+const reviewTrack=document.getElementById('testimonial-track');
+const reviewCopy=reviewTrack.firstElementChild.cloneNode(true);
+reviewCopy.classList.add('testimonial-copy');
+reviewCopy.setAttribute('aria-hidden','true');
+reviewTrack.append(reviewCopy);
+const reviewPause=reviews.querySelector('.testimonial-pause');
+reviewPause.addEventListener('click',()=>{
+ const paused=reviews.classList.toggle('is-paused');
+ reviewPause.textContent=paused?'Resume reviews':'Pause reviews';
+});
+reviews.classList.add('is-looping');
+reviewPause.hidden=false;
 
 
 /* Clicking the logo again also returns to the top of the homepage. */

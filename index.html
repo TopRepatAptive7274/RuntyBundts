@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Runty Bundts. Little cakes. Loud flavor. Explore our cakes and plan your next celebration.">
 <title>Runty Bundts | Little Cakes. Loud Flavor.</title>
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon.png">
 <style>
 /* BRAND — replace sampled colors and system font with the original brand assets. */
 :root{--cream:#fdf5e6;--ink:#090909;--blue:#57d2f5;--coral:#ff7c78;--purple:#d6a6ff;--gold:#ffc565;--line:#d9d0c3;--muted:#635f59;--radius:16px}
@@ -90,9 +91,9 @@ dialog{border:0;border-radius:24px;background:var(--cream);color:var(--ink);padd
 @media(hover:hover) and (min-width:651px){
  .favorite-panel{display:grid}
  .favorite-panel>img,.favorite-details{grid-area:1 / 1;transition:opacity 375ms ease}
- .favorite-details{opacity:0;pointer-events:none}
- .favorite-panel:is(:hover,:focus-within)>img{opacity:0}
- .favorite-panel:is(:hover,:focus-within) .favorite-details{opacity:1;pointer-events:auto}
+ .favorite-details{position:relative;z-index:1;opacity:0;pointer-events:none}
+ .favorite-card:is(:hover,:focus-within) .favorite-panel>img{opacity:0}
+ .favorite-card:is(:hover,:focus-within) .favorite-details{opacity:1;pointer-events:auto}
 }
 @media(prefers-reduced-motion:reduce){.favorite-panel>img,.favorite-details{transition:none}}
 .favorite-caption{padding-top:15px;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -660,6 +661,16 @@ function routePage(initial=false){
  else if(location.hash){requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());}
 }
 window.addEventListener('hashchange',()=>routePage());routePage(true);
+for(const link of document.querySelectorAll('.favorite-details a[href="#build-your-order"]')){
+ link.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  const orderButton=document.getElementById('build-your-order');
+  if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+  orderButton.focus({preventScroll:true});
+  orderButton.scrollIntoView({block:'center'});
+ });
+}
 for(const arch of document.querySelectorAll('.event-arch')){
  arch.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')arch.classList.add('is-hovered');});
  arch.addEventListener('pointerleave',()=>arch.classList.remove('is-hovered'));

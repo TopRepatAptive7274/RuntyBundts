@@ -69,10 +69,10 @@ export function orderRow(order, category, submissionId) {
 
 // Named packages have individual rates; custom orders keep their category rate.
 export const MINI_PACKAGE_PRICES_CENTS = {
-  'share-size': 299, 'party-pack': 290, 'smaller-third': 282,
-  'big-bundtch': 278, 'bigger-batch': 273, 'biggest-bundtle': 269
+  'share-size': 299, 'party-pack': 284, 'smaller-third': 269,
+  'big-bundtch': 254, 'bigger-batch': 239, 'biggest-bundtle': 224
 };
-export const REGULAR_PACKAGE_PRICES_CENTS = { 'share-size': 699, 'party-pack': 685, 'smaller-third': 678 };
+export const REGULAR_PACKAGE_PRICES_CENTS = { 'share-size': 699, 'party-pack': 664, 'smaller-third': 629 };
 export function cakeUnitPriceCents(category, size, packageId) {
   const rates = String(size) === '2' ? MINI_PACKAGE_PRICES_CENTS : REGULAR_PACKAGE_PRICES_CENTS;
   return rates[packageId] || CAKE_PRICES_CENTS[category][String(size)];

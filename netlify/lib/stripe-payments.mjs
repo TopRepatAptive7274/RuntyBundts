@@ -1,4 +1,5 @@
 import { PaymentError, cakeTaxCode, rpc, siteUrl, stripeClient, stripeMode } from './payment-core.mjs';
+import { HOLIDAY_FLAVORS, HOLIDAY_PRICES_CENTS } from './order-catalog.mjs';
 
 const REQUEST_ERRORS = {
   order_unavailable: 'This order is not available for payment.',
@@ -30,6 +31,39 @@ export function billingAddress(value) {
   return result;
 }
 
+function checkoutLineItems(order, amountCents, taxCode) {
+  const holidayGroups = order.flavors.filter(group => HOLIDAY_FLAVORS.has(group.flavor));
+  const holidayQuantity = holidayGroups.reduce((total, group) => total + group.quantity, 0);
+  const holidayUnit = HOLIDAY_PRICES_CENTS[order.cake_size];
+  const regularQuantity = order.quantity - holidayQuantity;
+  const regularAmount = amountCents - holidayQuantity * holidayUnit;
+  const regularUnit = regularQuantity ? regularAmount / regularQuantity : 0;
+  if (regularQuantity < 0 || !Number.isSafeInteger(regularUnit) ||
+      (regularQuantity ? regularUnit <= 0 : regularAmount !== 0)) {
+    throw new PaymentError('The saved checkout price could not be confirmed. Contact the bakery before paying.');
+  }
+
+  const size = Number(order.cake_size) === 2 ? 'Minis (2 inch)' : 'Regulars (4 inch)';
+  const lines = [];
+  const addLine = (quantity, unit, groups, label) => {
+    lines.push({
+      quantity,
+      price_data: {
+        currency: 'usd', unit_amount: unit, tax_behavior: 'exclusive',
+        product_data: {
+          name: `Runty Bundts — ${size}${label}`,
+          description: groups.map(group => `${group.quantity} × ${group.flavor}`).join('; ').slice(0, 500),
+          tax_code: taxCode
+        }
+      }
+    });
+  };
+  // Derive the non-holiday rate from the saved total so older orders keep their price.
+  if (regularQuantity) addLine(regularQuantity, regularUnit, order.flavors.filter(group => !HOLIDAY_FLAVORS.has(group.flavor)), '');
+  if (holidayQuantity) addLine(holidayQuantity, holidayUnit, holidayGroups, ' · Holiday Specials');
+  return lines;
+}
+
 export async function startPayment(order, kind, address = null, stripe = stripeClient()) {
   const taxCode = cakeTaxCode();
   const site = siteUrl();
@@ -57,17 +91,7 @@ export async function startPayment(order, kind, address = null, stripe = stripeC
         customer_creation: 'always', billing_address_collection: 'required',
         automatic_tax: { enabled: true },
         metadata,
-        line_items: [{
-          quantity: order.quantity,
-          price_data: {
-            currency: 'usd', unit_amount: request.amount_cents / order.quantity,
-            tax_behavior: 'exclusive', product_data: {
-              name: `Runty Bundts — ${order.cake_size === 2 ? 'Minis (2 inch)' : 'Regulars (4 inch)'}`,
-              description: order.flavors.map(group => `${group.quantity} × ${group.flavor}`).join('; ').slice(0, 500),
-              tax_code: taxCode
-            }
-          }
-        }],
+        line_items: checkoutLineItems(order, request.amount_cents, taxCode),
         success_url: success.href.replace('%7BCHECKOUT_SESSION_ID%7D', '{CHECKOUT_SESSION_ID}'),
         cancel_url: new URL('/?checkout=cancelled', site).href
       }, { idempotencyKey: `${key}/checkout` });

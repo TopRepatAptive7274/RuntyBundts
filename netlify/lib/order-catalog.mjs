@@ -14,10 +14,13 @@ export const PACKAGES = new Map([
   ['custom-catering', { name: 'Custom amount', category: 'catering', custom: true }]
 ]);
 
-const FLAVORS = new Set([
+export const HOLIDAY_FLAVORS = new Set(['Chocolate Peppermint', 'Eggnog']);
+export const HOLIDAY_PRICES_CENTS = { '2': 200, '4': 560 };
+
+export const FLAVORS = new Set([
   'Brown Butter Pumpkin', 'Raspberry Cheesecake', 'Rootbeer Float',
   'Dark Chocolate Blueberry', 'Coconut Lime', 'Key Lime Pie',
-  'Lemon Glazed', 'Lemon Blueberry', 'S’mores'
+  'Lemon Glazed', 'Lemon Blueberry', 'S’mores', ...HOLIDAY_FLAVORS
 ]);
 const validText = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
 
@@ -76,4 +79,11 @@ export const REGULAR_PACKAGE_PRICES_CENTS = { 'share-size': 699, 'party-pack': 6
 export function cakeUnitPriceCents(category, size, packageId) {
   const rates = String(size) === '2' ? MINI_PACKAGE_PRICES_CENTS : REGULAR_PACKAGE_PRICES_CENTS;
   return rates[packageId] || CAKE_PRICES_CENTS[category][String(size)];
+}
+
+export function cakeSubtotalCents(category, size, packageId, quantity, groups) {
+  const unit = cakeUnitPriceCents(category, size, packageId);
+  const holidayQuantity = groups.reduce((total, group) =>
+    total + (HOLIDAY_FLAVORS.has(group.flavor) ? group.quantity : 0), 0);
+  return (quantity - holidayQuantity) * unit + holidayQuantity * HOLIDAY_PRICES_CENTS[size];
 }

@@ -1,5 +1,5 @@
 import { hashApprovalToken, parseQuoteCents } from '../lib/order-approval.mjs';
-import { cakeUnitPriceCents, PACKAGES } from '../lib/order-catalog.mjs';
+import { cakeSubtotalCents, PACKAGES } from '../lib/order-catalog.mjs';
 import { notifyPaymentReady } from '../lib/payment-notifications.mjs';
 
 function reply(status, body) {
@@ -76,6 +76,7 @@ export default async function handler(request) {
       return reply(409, { error: 'This order has already been reviewed. Its decision has not been changed.' });
     }
     if (action === 'preview') {
+      const packageId = [...PACKAGES].find(([, pkg]) => pkg.category === 'catering' && pkg.name === result.package_name)?.[0];
       return reply(200, {
         order: {
           orderNumber: result.order_number, status: result.status,
@@ -84,7 +85,7 @@ export default async function handler(request) {
           packageName: result.package_name, cakeSize: result.cake_size,
           quantity: result.quantity, flavors: result.flavors, notes: result.notes,
           expiresAt: result.approval_expires_at,
-          suggestedQuoteCents: cakeUnitPriceCents('catering', result.cake_size, [...PACKAGES].find(([, pkg]) => pkg.category === 'catering' && pkg.name === result.package_name)?.[0]) * result.quantity
+          suggestedQuoteCents: cakeSubtotalCents('catering', result.cake_size, packageId, result.quantity, result.flavors || [])
         }
       });
     }

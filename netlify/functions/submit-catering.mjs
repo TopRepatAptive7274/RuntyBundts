@@ -1,16 +1,11 @@
 import { notifyCooper } from '../lib/notify-cooper.mjs';
+import { FLAVORS } from '../lib/order-catalog.mjs';
 
 const PACKAGES = new Map([
   ['big-bundtch', { name: 'Big Bundtch', size: 2, quantity: 100 }],
   ['bigger-batch', { name: 'Bigger Batch', size: 2, quantity: 200 }],
   ['biggest-bundtle', { name: 'Biggest Bundtle', size: 2, quantity: 250 }],
   ['custom-catering', { name: 'Custom amount' }]
-]);
-
-const FLAVORS = new Set([
-  'Brown Butter Pumpkin', 'Raspberry Cheesecake', 'Rootbeer Float',
-  'Dark Chocolate Blueberry', 'Coconut Lime', 'Key Lime Pie',
-  'Lemon Glazed', 'Lemon Blueberry', 'S’mores'
 ]);
 
 function reply(status, body) {

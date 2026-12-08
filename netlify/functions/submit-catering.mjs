@@ -1,5 +1,5 @@
 import { notifyCooper } from '../lib/notify-cooper.mjs';
-import { FLAVORS } from '../lib/order-catalog.mjs';
+import { FLAVORS, validEventDate } from '../lib/order-catalog.mjs';
 
 const PACKAGES = new Map([
   ['big-bundtch', { name: 'Big Bundtch', size: 2, quantity: 100 }],
@@ -18,21 +18,6 @@ function reply(status, body) {
 function validText(value, maximum) {
   return typeof value === 'string' &&
     value.trim().length > 0 && value.length <= maximum;
-}
-
-function validEventDate(value) {
-  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const event = new Date(`${value}T00:00:00Z`);
-  if (!Number.isFinite(event.getTime()) ||
-      event.toISOString().slice(0, 10) !== value) return false;
-
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit'
-  }).formatToParts(new Date());
-  const part = type => parts.find(item => item.type === type).value;
-  const earliest = new Date(`${part('year')}-${part('month')}-${part('day')}T00:00:00Z`);
-  earliest.setUTCDate(earliest.getUTCDate() + 14);
-  return event >= earliest;
 }
 
 function validateOrder(order) {

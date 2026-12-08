@@ -41,7 +41,7 @@ mechanism, not authentication or a replacement for abuse protection.
 
 The private email-link approval page is included. Stripe payment workflow remains
 separate work. This function does not enforce bakery capacity or
-blocked dates; it currently enforces the existing 14-day notice in Denver time.
+blocked dates; it currently enforces a 7-day notice period in Denver time.
 Diagnosing a failed submission
 The function logs Catering submission failed with a failure stage, HTTP status,
 database error code when available, and a fixed reason. Known column/constraint

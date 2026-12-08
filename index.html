@@ -276,7 +276,7 @@ dialog{border:0;border-radius:24px;background:var(--cream);color:var(--ink);padd
   <h2 class="event-plaque" id="event-title">Every Event<br>Deserves a<br>Runty Bundt.</h2>
 </section>
 <p class="little">Little Cakes. Loud Flavor.</p>
-<section class="booking" id="special-orders" aria-labelledby="special-orders-title"><div><h2 class="booking-title" id="special-orders-title">SPECIAL ORDERS &amp; CATERING</h2><p class="muted">Choose your bundt size, then pick a package or a custom amount for your event. Plan at least two weeks ahead.</p><p class="muted">Dates and order details are confirmed after review.</p><button class="button dark" id="build-your-order" data-open="booking-dialog">Build your order <span aria-hidden="true">&nbsp;↗</span></button></div></section>
+<section class="booking" id="special-orders" aria-labelledby="special-orders-title"><div><h2 class="booking-title" id="special-orders-title">SPECIAL ORDERS &amp; CATERING</h2><p class="muted">Choose your bundt size, then pick a package or a custom amount for your event. Plan at least one week ahead.</p><p class="muted">Dates and order details are confirmed after review.</p><button class="button dark" id="build-your-order" data-open="booking-dialog">Build your order <span aria-hidden="true">&nbsp;↗</span></button></div></section>
 <!-- Customer reviews supplied by the owner. -->
 <section class="testimonials" id="customer-quotes" aria-labelledby="testimonials-title">
  <div class="testimonials-inner">
@@ -333,7 +333,7 @@ dialog{border:0;border-radius:24px;background:var(--cream);color:var(--ink);padd
     <div class="flavor-caption"><h2>Eggnog</h2></div>
   </article>
 </div><div id="flavor-empty" hidden><p>No flavors match your search.</p><button class="button" id="clear-flavor-search">See all flavors</button></div></section>
-<section class="flavors-cta"><p class="eyebrow">Made for your next big thing</p><h2>Every event deserves<br>a Runty Bundt.</h2><p>Planning a celebration? Choose your date at least two weeks ahead.</p><button class="button dark" data-open="booking-dialog">Plan your event ↗</button></section>
+<section class="flavors-cta"><p class="eyebrow">Made for your next big thing</p><h2>Every event deserves<br>a Runty Bundt.</h2><p>Planning a celebration? Choose your date at least one week ahead.</p><button class="button dark" data-open="booking-dialog">Plan your event ↗</button></section>
 </main>
 <main id="story-page" class="story-page" data-page="story" hidden><div class="story-page-back"><a href="#home">← Back to home</a></div><section class="story" id="our-story" aria-labelledby="story-title">
   <h1 id="story-title" tabindex="-1">Our Story</h1>
@@ -366,7 +366,7 @@ dialog{border:0;border-radius:24px;background:var(--cream);color:var(--ink);padd
 <input name="quantity" id="order-cake-quantity" type="hidden" value="">
 <p class="package-selection-summary" id="order-package-summary" role="status" hidden></p>
 <fieldset class="flavor-choices" id="order-flavor-choices" hidden><legend>3. Choose your flavors</legend><p class="flavor-rule" id="flavor-rule"></p><div id="order-flavor-groups"></div></fieldset>
-<details id="event-schedule" class="event-schedule"><summary>Schedule your event <span aria-hidden="true">⌄</span></summary><div class="schedule-content"><div class="schedule-calendar"><div class="month-header"><button type="button" class="month-arrow" id="prev-month" aria-label="Previous month">‹</button><h3 id="month-label" aria-live="polite"></h3><button type="button" class="month-arrow" id="next-month" aria-label="Next month">›</button></div><div class="calendar" id="calendar" role="group" aria-labelledby="month-label"></div><p class="selected-date" id="chosen-date" aria-live="polite">Choose your event date.</p><p class="calendar-note">A minimum of 14 days’ notice is required. Dates shown meet the notice period; final availability is confirmed after review.</p></div><div class="schedule-fields">
+<details id="event-schedule" class="event-schedule"><summary>Schedule your event <span aria-hidden="true">⌄</span></summary><div class="schedule-content"><div class="schedule-calendar"><div class="month-header"><button type="button" class="month-arrow" id="prev-month" aria-label="Previous month">‹</button><h3 id="month-label" aria-live="polite"></h3><button type="button" class="month-arrow" id="next-month" aria-label="Next month">›</button></div><div class="calendar" id="calendar" role="group" aria-labelledby="month-label"></div><p class="selected-date" id="chosen-date" aria-live="polite">Choose your event date.</p><p class="calendar-note">A minimum of 7 days’ notice is required. Dates shown meet the notice period; final availability is confirmed after review.</p></div><div class="schedule-fields">
 <label class="field">Name<input name="name" autocomplete="name" required maxlength="100"></label>
 <label class="field">Address of event<input name="location" autocomplete="street-address" required maxlength="200" placeholder="Street address, city, and venue"></label>
 <label class="field">Email<input name="email" type="email" autocomplete="email" required maxlength="180"></label>
@@ -391,7 +391,7 @@ dialog{border:0;border-radius:24px;background:var(--cream);color:var(--ink);padd
 /* CONFIGURATION — confirm the bakery's timezone before launch.
    Production must validate notice, capacity, and blocked dates on the server
    before accepting an inquiry, a reservation, or any payment. */
-const BOOKING_CONFIG = { timeZone: 'America/Denver', leadDays: 14, blockedDates: [] };
+const BOOKING_CONFIG = { timeZone: 'America/Denver', leadDays: 7, blockedDates: [] };
 const MS_PER_DAY=86400000;
 function todayKey(now=new Date()){
  const parts=new Intl.DateTimeFormat('en-US',{timeZone:BOOKING_CONFIG.timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
@@ -649,7 +649,7 @@ inquiryForm.addEventListener('invalid',event=>{
 inquiryForm.addEventListener('input',()=>{document.getElementById('form-error').textContent='';});
 inquiryForm.addEventListener('submit',e=>{
  e.preventDefault();
- if(!selected||!isEligible(selected)){eventSchedule.open=true;document.getElementById('form-error').textContent='Please choose an event date at least 14 days ahead.';calendar.querySelector('.day:not(:disabled)')?.focus();return;}
+ if(!selected||!isEligible(selected)){eventSchedule.open=true;document.getElementById('form-error').textContent='Please choose an event date at least 7 days ahead.';calendar.querySelector('.day:not(:disabled)')?.focus();return;}
  const order=getOrderSelection();
  if(!order.valid){document.getElementById('form-error').textContent='Please choose a size, a package or custom quantity, and your flavors.';return;}
  document.getElementById('form-error').textContent='';
@@ -868,7 +868,7 @@ async function startStripeCheckout(){
  error.textContent='';
  if(!demoOrder.inCart||demoOrder.mode!=='smaller')return;
  if(!isEligible(demoOrder.customer.date)){
-  error.textContent='Please edit your order and choose an event date at least 14 days ahead.';return;
+  error.textContent='Please edit your order and choose an event date at least 7 days ahead.';return;
  }
  if(!STRIPE_CONFIG.checkoutSessionEndpoint){
   error.textContent='Online payment is not connected yet. Your order has not been submitted or charged.';return;
@@ -950,7 +950,7 @@ function renderDemoCart(){
 }
 document.getElementById('demo-view-cart').addEventListener('click',()=>{
  demoOrder.customer=demoCustomerFromForm();
- if(!demoOrder.customer.date||!isEligible(demoOrder.customer.date)){document.getElementById('edit-inquiry').click();document.getElementById('form-error').textContent='Please choose a new event date at least 14 days ahead.';renderCalendar();return;}
+ if(!demoOrder.customer.date||!isEligible(demoOrder.customer.date)){document.getElementById('edit-inquiry').click();document.getElementById('form-error').textContent='Please choose a new event date at least 7 days ahead.';renderCalendar();return;}
  if(!getOrderSelection().valid){document.getElementById('edit-inquiry').click();document.getElementById('form-error').textContent='Please complete your size, order quantity, and flavor choices.';return;}
  demoOrder.mode='demo';demoOrder.quantity=demoOrder.customer.quantity;demoOrder.inCart=true;document.getElementById('booking-dialog').close();openDialog('cart-dialog',document.querySelector('.cart'));
 });

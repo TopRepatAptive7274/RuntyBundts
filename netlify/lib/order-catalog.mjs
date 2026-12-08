@@ -33,7 +33,7 @@ export function validEventDate(value, now = new Date()) {
   }).formatToParts(now);
   const part = type => parts.find(item => item.type === type).value;
   const earliest = new Date(`${part('year')}-${part('month')}-${part('day')}T00:00:00Z`);
-  earliest.setUTCDate(earliest.getUTCDate() + 14);
+  earliest.setUTCDate(earliest.getUTCDate() + 7);
   return event >= earliest;
 }
 

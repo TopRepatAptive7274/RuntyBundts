@@ -114,15 +114,20 @@ dialog{border:0;border-radius:24px;background:var(--cream);color:var(--ink);padd
 .testimonial blockquote p{font-family:"Runty Bookman",Georgia,serif;font-size:clamp(19px,1.7vw,26px);line-height:1.5;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
 .testimonial figcaption{margin-top:25px;font-size:22px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
 @media(max-width:650px){.testimonials{padding:55px 7% 65px}.testimonials h2{margin-bottom:38px}.testimonial-grid{grid-template-columns:1fr;gap:38px}.testimonial+.testimonial{border-top:1px solid #e6e1da;padding-top:32px}.quote-mark{font-size:65px}.testimonial blockquote p{font-size:21px}.testimonial figcaption{margin-top:18px}}
-.testimonial-pause{display:block;margin:0 auto 24px;padding:10px 16px;border:1px solid currentColor;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){
- .testimonials.is-looping .testimonial-window{overflow:hidden;container-type:inline-size}
+ .testimonials.is-looping .testimonial-window{overflow:hidden;container-type:inline-size;padding-block:26px}
  .testimonials.is-looping .testimonial-track{display:flex;width:max-content;animation:review-scroll 36s linear infinite}
  .testimonials.is-looping .testimonial-grid{--review-gap:clamp(26px,4vw,50px);flex:none;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max(250px,calc((100cqw - 3 * var(--review-gap)) / 3));gap:var(--review-gap);padding-inline-end:var(--review-gap)}
  .testimonials.is-looping .testimonial+.testimonial{border:0;padding-top:0}
- .testimonials.is-paused .testimonial-track{animation-play-state:paused}
+ .testimonials.is-looping .testimonial-window:focus-visible .testimonial-track{animation-play-state:paused}
 }
-@media(prefers-reduced-motion:reduce){.testimonial-pause,.testimonial-copy{display:none}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .testimonials.is-looping .testimonial{position:relative;border-radius:12px;transition:transform 250ms ease,box-shadow 250ms ease,opacity 250ms ease}
+ .testimonials.is-looping .testimonial-track:has(.testimonial:hover){animation-play-state:paused}
+ .testimonials.is-looping .testimonial-track:has(.testimonial:hover) .testimonial:not(:hover){opacity:.55}
+ .testimonials.is-looping .testimonial:hover{z-index:1;background:var(--cream);transform:translateY(-4px) scale(1.035);box-shadow:0 10px 26px #20140d38}
+}
+@media(prefers-reduced-motion:reduce){.testimonial-copy{display:none}}
 @keyframes review-scroll{to{transform:translateX(-50%)}}
 
 
@@ -244,8 +249,7 @@ dialog{border:0;border-radius:24px;background:var(--cream);color:var(--ink);padd
  <div class="testimonials-inner">
   <p class="eyebrow">From our customers</p>
   <h2 id="testimonials-title">Sweet words.</h2>
-  <button class="testimonial-pause" type="button" aria-controls="testimonial-track" hidden>Pause reviews</button>
-  <div class="testimonial-window">
+  <div class="testimonial-window" role="group" aria-labelledby="testimonials-title" tabindex="0">
    <div class="testimonial-track" id="testimonial-track">
     <div class="testimonial-grid">
      <figure class="testimonial">
@@ -725,13 +729,7 @@ const reviewCopy=reviewTrack.firstElementChild.cloneNode(true);
 reviewCopy.classList.add('testimonial-copy');
 reviewCopy.setAttribute('aria-hidden','true');
 reviewTrack.append(reviewCopy);
-const reviewPause=reviews.querySelector('.testimonial-pause');
-reviewPause.addEventListener('click',()=>{
- const paused=reviews.classList.toggle('is-paused');
- reviewPause.textContent=paused?'Resume reviews':'Pause reviews';
-});
 reviews.classList.add('is-looping');
-reviewPause.hidden=false;
 
 
 /* Clicking the logo again also returns to the top of the homepage. */

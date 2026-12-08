@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { ensureApprovalLink } from './order-approval.mjs';
 
+const APPROVAL_RECIPIENT = 'runtybundts@gmail.com';
+
 // Resend retains idempotency keys for 24 hours. Leave a safety margin and
 // require manual review after 23 hours if acceptance is still uncertain.
 const RETRY_WINDOW_MS = 23 * 60 * 60 * 1000;
@@ -58,11 +60,9 @@ export async function notifyCooper(order, database) {
 
   const key = process.env.RESEND_API_KEY;
   const from = process.env.ORDER_FROM_EMAIL;
-  const to = process.env.COOPER_EMAIL;
-  if (!key || !from || !to) {
+  if (!key || !from) {
     logFailure('email_configuration_missing', {
-      keyConfigured: Boolean(key), senderConfigured: Boolean(from),
-      recipientConfigured: Boolean(to)
+      keyConfigured: Boolean(key), senderConfigured: Boolean(from)
     });
     return { status: 'pending' };
   }
@@ -132,7 +132,7 @@ export async function notifyCooper(order, database) {
         'Idempotency-Key': `catering-order/${order.submission_id}`
       },
       body: JSON.stringify({
-        from, to: [to], reply_to: order.customer_email,
+        from, to: [APPROVAL_RECIPIENT], reply_to: order.customer_email,
         subject: `New catering order #${order.order_number} — Runty Bundts`,
         text, html: emailHtml(text, approvalUrl)
       }),

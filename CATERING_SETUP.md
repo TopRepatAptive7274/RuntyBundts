@@ -59,8 +59,9 @@ Cooper's email notification
    gives service_role permission to update only those tracking columns. It also
    preserves the backend's required insert, select and identity-sequence access.
    It does not grant public access or disable RLS.
-2. Configure RESEND_API_KEY, ORDER_FROM_EMAIL, and COOPER_EMAIL in Netlify's
-   production Functions environment. The sender must use your Resend-verified
+2. Configure RESEND_API_KEY and ORDER_FROM_EMAIL in Netlify's production
+   Functions environment. Approval requests go to runtybundts@gmail.com.
+   The sender must use your Resend-verified
    domain, for example Runty Bundts <orders@runtybundtcakes.com> if that is the
    domain you verified. These values are read only on the backend.
 3. Deploy both netlify/functions/submit-catering.mjs and

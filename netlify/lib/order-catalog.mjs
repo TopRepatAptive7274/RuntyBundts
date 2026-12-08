@@ -15,7 +15,7 @@ export const PACKAGES = new Map([
 ]);
 
 export const HOLIDAY_FLAVORS = new Set(['Chocolate Peppermint', 'Eggnog']);
-export const HOLIDAY_PRICES_CENTS = { '2': 200, '4': 560 };
+export const HOLIDAY_PRICES_CENTS = { '2': 200, '4': 460 };
 
 export const FLAVORS = new Set([
   'Brown Butter Pumpkin', 'Raspberry Cheesecake', 'Rootbeer Float',

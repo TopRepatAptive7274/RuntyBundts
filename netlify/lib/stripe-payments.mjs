@@ -1,5 +1,7 @@
 import { PaymentError, cakeTaxCode, rpc, siteUrl, stripeClient, stripeMode } from './payment-core.mjs';
-import { HOLIDAY_FLAVORS, HOLIDAY_PRICES_CENTS } from './order-catalog.mjs';
+import { cakeUnitPriceCents, HOLIDAY_FLAVORS, HOLIDAY_PRICES_CENTS } from './order-catalog.mjs';
+
+const PREVIOUS_HOLIDAY_PRICES_CENTS = { '2': 200, '4': 560 };
 
 const REQUEST_ERRORS = {
   order_unavailable: 'This order is not available for payment.',
@@ -34,8 +36,12 @@ export function billingAddress(value) {
 function checkoutLineItems(order, amountCents, taxCode) {
   const holidayGroups = order.flavors.filter(group => HOLIDAY_FLAVORS.has(group.flavor));
   const holidayQuantity = holidayGroups.reduce((total, group) => total + group.quantity, 0);
-  const holidayUnit = HOLIDAY_PRICES_CENTS[order.cake_size];
   const regularQuantity = order.quantity - holidayQuantity;
+  const previousHolidayUnit = PREVIOUS_HOLIDAY_PRICES_CENTS[order.cake_size];
+  const packageUnit = cakeUnitPriceCents('smaller', order.cake_size, order.package_id);
+  // Match the saved subtotal when retrying a checkout created before the rate change.
+  const previousTotal = regularQuantity * packageUnit + holidayQuantity * previousHolidayUnit;
+  const holidayUnit = amountCents === previousTotal ? previousHolidayUnit : HOLIDAY_PRICES_CENTS[order.cake_size];
   const regularAmount = amountCents - holidayQuantity * holidayUnit;
   const regularUnit = regularQuantity ? regularAmount / regularQuantity : 0;
   if (regularQuantity < 0 || !Number.isSafeInteger(regularUnit) ||

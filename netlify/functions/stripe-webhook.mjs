@@ -1,4 +1,5 @@
 import { json, rpc, stripeClient, stripeMode, UUID } from '../lib/payment-core.mjs';
+import { queueSmallerOrderReceipt, sendSmallerOrderReceipts } from '../lib/smaller-order-receipts.mjs';
 
 export async function processStripeEvent(event, stripe) {
   const isSession = ['checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.expired'].includes(event.type);
@@ -24,11 +25,24 @@ export async function processStripeEvent(event, stripe) {
   if (object.currency !== 'usd' || base !== record.amount_cents ||
       !Number.isSafeInteger(gross) || !Number.isSafeInteger(tax) || tax < 0 || gross !== base + tax ||
       (!isSession && object.amount_paid !== object.total)) throw new Error('Payment amount mismatch.');
-  return rpc('record_stripe_payment', {
+  const result = await rpc('record_stripe_payment', {
     p_event_id: event.id, p_event_type: event.type, p_request: requestId,
     p_object_id: object.id, p_object_kind: isSession ? 'session' : 'invoice',
     p_base: base, p_tax: tax, p_gross: gross, p_currency: object.currency, p_mode: stripeMode()
   });
+  if (isSession && object.metadata?.kind === 'smaller_full') {
+    const paid = await rpc('payment_request_details', { p_id: requestId });
+    if (paid?.state === 'paid' && paid.stripe_session_id === object.id) {
+      const mode = stripeMode();
+      await queueSmallerOrderReceipt(record.order_id, { base, tax, gross, mode });
+      try {
+        await sendSmallerOrderReceipts(mode, record.order_id);
+      } catch {
+        console.error('Smaller-event receipt is queued for retry.');
+      }
+    }
+  }
+  return result;
 }
 
 export default async function handler(request) {

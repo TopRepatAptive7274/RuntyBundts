@@ -161,3 +161,16 @@ chat or screenshots, because it authorizes the holder to review and approve.
 The approval transaction was additionally exercised in an isolated embedded
 PostgreSQL runtime. No tests deploy changes, send live emails, or write to the
 production Supabase project.
+
+## Smaller-event payment receipts for the bakery
+
+Apply `supabase/migrations/20261211000000_smaller_order_receipts.sql` to the
+Supabase project used by the deployed site. The receipt queue is server-only.
+It uses the existing `RESEND_API_KEY` and `ORDER_FROM_EMAIL` configuration and
+sends to runtybundts@gmail.com.
+
+The Stripe webhook queues one receipt per order after it records a paid
+Smaller Events checkout. The hourly payment job retries unconfirmed sends.
+Test-mode receipts are labeled. The same Resend idempotency key is used for
+each order. If acceptance remains uncertain 23 hours after the first attempt,
+check the Resend delivery log before manually sending a receipt.

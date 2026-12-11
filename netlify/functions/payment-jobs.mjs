@@ -1,12 +1,21 @@
 import { database, rpc, stripeClient, stripeMode } from '../lib/payment-core.mjs';
 import { notifyPaymentReady } from '../lib/payment-notifications.mjs';
 import { startPayment } from '../lib/stripe-payments.mjs';
+import { sendSmallerOrderReceipts } from '../lib/smaller-order-receipts.mjs';
 
 // Netlify scheduled functions have no public URL. Runs only in production.
 export const config = { schedule: '0 * * * *' };
 
 export default async function handler() {
-  const result = { notices: 0, balances: 0, failed: 0 };
+  const result = { notices: 0, balances: 0, receipts: 0, failed: 0 };
+  try {
+    const receipts = await sendSmallerOrderReceipts(stripeMode());
+    result.receipts = receipts.sent;
+    result.failed += receipts.failed;
+  } catch {
+    result.failed++;
+    console.error('Smaller-event receipt retry failed.');
+  }
   try {
     const jobs = await rpc('payment_job_orders', { p_mode: stripeMode() });
     if (jobs.overdueBalances) console.error('Overdue catering balances need manual review', JSON.stringify({ count: jobs.overdueBalances }));
